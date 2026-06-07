@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  api:
+    image: node:20-slim
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app:delegated
+      - /usr/src/app/node_modules
+    environment:
+      - NODE_ENV=development
+      - REDIS_HOST=redis
+    ports:
+      - "4000:4000"
+    command: sh -c "npm install --no-audit --no-fund && npm run dev:server"
+    depends_on:
+      - redis
+
+  worker:
+    image: node:20-slim
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app:delegated
+      - /usr/src/app/node_modules
+    environment:
+      - NODE_ENV=development
+      - REDIS_HOST=redis
+    command: sh -c "npm install --no-audit --no-fund && npm run worker:whatsapp"
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:

@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Medical Color System */
+    --color-primary: 210 79% 46%;
+    --color-success: 122 39% 49%;
+    --color-danger: 4 74% 49%;
+    --color-warning: 36 100% 50%;
+    
+    /* Core shadcn tokens */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+    --primary: 210 79% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 15% 93%;
+    --secondary-foreground: 215 25% 25%;
+    --muted: 210 15% 95%;
+    --muted-foreground: 215 10% 45%;
+    --accent: 122 39% 49%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 74% 49%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 210 79% 46%;
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 215 25% 12%;
+    --sidebar-foreground: 210 15% 90%;
+    --sidebar-primary: 210 79% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 20% 18%;
+    --sidebar-accent-foreground: 210 15% 90%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 210 79% 46%;
+    
+    /* Custom tokens */
+    --clinic-blue: #1E88E5;
+    --clinic-green: #4CAF50;
+    --clinic-red: #E53935;
+    --clinic-surface: #F8FAFC;
+    --clinic-glass: rgba(255, 255, 255, 0.85);
+  }
+
+  .dark {
+    --background: 215 25% 8%;
+    --foreground: 210 15% 92%;
+    --card: 215 25% 11%;
+    --card-foreground: 210 15% 92%;
+    --popover: 215 25% 11%;
+    --popover-foreground: 210 15% 92%;
+    --primary: 210 79% 56%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 15% 85%;
+    --muted: 215 20% 15%;
+    --muted-foreground: 210 10% 55%;
+    --accent: 122 39% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 74% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 210 79% 56%;
+    
+    --sidebar-background: 215 30% 6%;
+    --sidebar-foreground: 210 15% 88%;
+    --sidebar-primary: 210 79% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 12%;
+    --sidebar-accent-foreground: 210 15% 88%;
+    --sidebar-border: 215 25% 15%;
+    --sidebar-ring: 210 79% 56%;
+    
+    --clinic-surface: #0F172A;
+    --clinic-glass: rgba(15, 23, 42, 0.85);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-white/20 dark:border-slate-700/30;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-l from-[#1E88E5] to-[#4CAF50] bg-clip-text text-transparent;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flashOverlay {
+  0%, 100% { background-color: transparent; }
+  10%, 30%, 50% { background-color: rgba(245, 158, 11, 0.35); }
+  20%, 40%, 60% { background-color: transparent; }
+}
+
+@keyframes calledCard {
+  0% { transform: scale(1); box-shadow: none; }
+  15% { transform: scale(1.12); box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+  30% { transform: scale(1.05); }
+  45% { transform: scale(1.12); box-shadow: 0 0 40px rgba(245, 158, 11, 0.6); }
+  60% { transform: scale(1.05); }
+  75% { transform: scale(1.1); box-shadow: 0 0 30px rgba(245, 158, 11, 0.4); }
+  100% { transform: scale(1.1); box-shadow: 0 0 20px rgba(245, 158, 11, 0.3); }
+}
+
+.animate-flash-overlay {
+  animation: flashOverlay 1.8s ease-out forwards;
+}
+
+.animate-called-card {
+  animation: calledCard 2s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}

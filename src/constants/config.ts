@@ -1,0 +1,93 @@
+export const APP_CONFIG = {
+  name: 'Clinic Link',
+  nameAr: 'كلينك لينك',
+  tagline: 'منصة إدارة العيادات الذكية',
+  description: 'منصة SaaS طبية متكاملة لإدارة العيادات، حجز المواعيد، وبناء صفحات هبوط احترافية بدون كود',
+  url: 'https://cliniclink.app',
+  supportEmail: 'support@cliniclink.app',
+  supportPhone: '+9647700000000',
+  country: 'العراق',
+  currency: 'د.ع',
+  currencyEn: 'IQD',
+};
+
+export const BOOKING_STEPS = [
+  { id: 1, label: 'اختيار الخدمة', icon: 'Stethoscope' },
+  { id: 2, label: 'اختيار الطبيب', icon: 'UserRound' },
+  { id: 3, label: 'بيانات المريض', icon: 'ClipboardList' },
+  { id: 4, label: 'التحقق', icon: 'ShieldCheck' },
+  { id: 5, label: 'اختيار الموعد', icon: 'CalendarDays' },
+  { id: 6, label: 'التأكيد', icon: 'CheckCircle2' },
+];
+
+export const SERVICE_TYPES = {
+  consultation: { label: 'معاينة', color: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
+  followup: { label: 'مراجعة', color: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300' },
+  lab: { label: 'تحليل مخبري', color: 'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
+  xray: { label: 'أشعة', color: 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300' },
+};
+
+export const SUBSCRIPTION_PLANS = [
+  {
+    id: 'starter',
+    name: 'المبتدئة',
+    nameEn: 'Starter',
+    price: 25000,
+    currency: 'د.ع',
+    period: '/شهريًا',
+    description: 'مثالية للعيادات الفردية',
+    features: [
+      'طبيب واحد',
+      'صفحة هبوط احترافية',
+      'حجز مواعيد أساسي',
+      'إشعارات واتساب',
+      'تقارير شهرية',
+      '500 حجز/شهر',
+    ],
+    limitations: ['بدون فروع', 'بدون محتوى طبي'],
+    highlighted: false,
+  },
+  {
+    id: 'pro',
+    name: 'الاحترافية',
+    nameEn: 'Pro',
+    price: 65000,
+    currency: 'د.ع',
+    period: '/شهريًا',
+    description: 'للعيادات المتعددة الأطباء',
+    features: [
+      'حتى 10 أطباء',
+      'صفحة هبوط مخصصة بالكامل',
+      'حجز متقدم + طابور ذكي',
+      'إشعارات متعددة القنوات',
+      'محتوى طبي (مقالات، أدلة)',
+      'تقارير تفصيلية + تحليلات',
+      '3000 حجز/شهر',
+      'دعم فني أولوية',
+    ],
+    limitations: [],
+    highlighted: true,
+  },
+  {
+    id: 'business',
+    name: 'المؤسسية',
+    nameEn: 'Business',
+    price: 120000,
+    currency: 'د.ع',
+    period: '/شهريًا',
+    description: 'للمجمعات الطبية والفروع المتعددة',
+    features: [
+      'أطباء غير محدودين',
+      'فروع متعددة',
+      'صفحات هبوط لكل فرع',
+      'حجز + طابور + إدارة كاملة',
+      'تكامل بوابات الدفع',
+      'API مخصص',
+      'حجوزات غير محدودة',
+      'مدير حساب مخصص',
+      'SLA 99.9%',
+    ],
+    limitations: [],
+    highlighted: false,
+  },
+];
