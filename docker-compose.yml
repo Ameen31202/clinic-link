@@ -18,8 +18,20 @@ services:
     environment:
       - NODE_ENV=development
       - REDIS_HOST=redis
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=Ameen2003628
+      - DB_NAME=clinic_link
+
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=Ameen2003628
+      - DB_NAME=clinic_link
+
     ports:
-      - "4000:4000"
+      - "4001:4000"
     command: sh -c "npm install --no-audit --no-fund && npm run dev:server"
     depends_on:
       - redis
@@ -33,6 +45,12 @@ services:
     environment:
       - NODE_ENV=development
       - REDIS_HOST=redis
+      - DB_HOST=127.0.0.1
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=Ameen2003628
+      - DB_NAME=clinic_link
+
     command: sh -c "npm install --no-audit --no-fund && npm run worker:whatsapp"
     depends_on:
       - redis

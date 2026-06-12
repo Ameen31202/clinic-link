@@ -1,6 +1,10 @@
 import 'dotenv/config';
 import IORedis from 'ioredis';
-import { Queue, Worker, QueueScheduler } from 'bullmq';
+import pkg from 'bullmq';
+const { Queue, Worker } = pkg;
+
+
+
 import { query } from '../db.js';
 import { processNotificationLog } from '../whatsapp/notifications.js';
 import logger from '../logger.js';
@@ -8,11 +12,19 @@ import logger from '../logger.js';
 const QUEUE_NAME = process.env.WHATSAPP_BULL_QUEUE || 'whatsapp-notifications';
 const REDIS_URL = process.env.REDIS_URL || '';
 const redisClient = REDIS_URL
-  ? new IORedis(REDIS_URL)
-  : new IORedis({ host: process.env.REDIS_HOST || '127.0.0.1', port: Number(process.env.REDIS_PORT || 6379) });
+  ? new IORedis(REDIS_URL, { maxRetriesPerRequest: null })
+  : new IORedis({
+      host: process.env.REDIS_HOST || '127.0.0.1',
+      port: Number(process.env.REDIS_PORT || 6379),
+      maxRetriesPerRequest: null,
+    });
+
 
 const queue = new Queue(QUEUE_NAME, { connection: redisClient });
-const scheduler = new QueueScheduler(QUEUE_NAME, { connection: redisClient });
+// QueueScheduler can be optional depending on bullmq version/exports.
+// Keeping it disabled to avoid runtime constructor issues.
+// const scheduler = new QueueScheduler(QUEUE_NAME, { connection: redisClient });
+
 
 const worker = new Worker(
   QUEUE_NAME,
@@ -85,7 +97,9 @@ async function shutdown() {
   clearInterval(pollTimer);
   try { await worker.close(); } catch (e) { console.error('Error closing worker', e); }
   try { await queue.close(); } catch (e) { console.error('Error closing queue', e); }
-  try { await scheduler.close(); } catch (e) { console.error('Error closing scheduler', e); }
+  // Scheduler is optional; close only if it exists.
+  try { if (typeof scheduler !== 'undefined') await scheduler.close(); } catch (e) { console.error('Error closing scheduler', e); }
+
   try { await redisClient.quit(); } catch (e) { try { redisClient.disconnect(); } catch (e2) {} }
   process.exit(0);
 }
